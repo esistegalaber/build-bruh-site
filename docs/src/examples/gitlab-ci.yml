@@ -1,0 +1,24 @@
+# Records every build of the default branch in Build Bruh.
+# Needs the Team token as a masked CI/CD variable (Settings > CI/CD > Variables) named BRUH_TOKEN.
+variables:
+  BRUH_URL: https://api.build-bruh.org
+
+build:
+  image: ubuntu:24.04
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - |
+      apt-get update && apt-get install -y curl ca-certificates
+      base=https://github.com/esistegalaber/build-bruh-releases/releases/download/bruh-v0.9.0
+      curl -fsSLO "$base/bruh-linux-amd64"
+      curl -fsSLO "$base/SHA256SUMS"
+      sha256sum --ignore-missing -c SHA256SUMS
+      chmod +x bruh-linux-amd64
+      mkdir -p "$HOME/.local/bin"
+      mv bruh-linux-amd64 "$HOME/.local/bin/bruh"
+      export PATH="$HOME/.local/bin:$PATH"
+      N=$(bruh build-number next --project my-app --branch "$CI_COMMIT_BRANCH")
+      ID=$(bruh build register --project my-app --branch "$CI_COMMIT_BRANCH" --build-number "$N" --data git.sha="$CI_COMMIT_SHA")
+      echo "your build and tests go here"
+      bruh build merge-data --id "$ID" --data tests=passed

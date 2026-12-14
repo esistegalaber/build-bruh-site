@@ -9,5 +9,7 @@ Two static sites in npm workspaces: `landing/` (Astro, Tailwind 4, daisyUI 5) fo
 - **Tests read `dist/`:** run `npm run build` before `npm test`. `tests/deploy.test.sh` runs `deploy.sh` with fake `gcloud` and `npm`.
 - **No "Edit this page" links:** the repo is private, so the docs keep `editLink` off.
 - **Links between the sites are absolute** (`https://build-bruh.org`, `https://docs.build-bruh.org`, `https://app.build-bruh.org`).
+- **The CI examples are files** (`docs/src/examples/*.yml`), imported raw into the CI pages, with one pinned `bruh` version that must be the same in all three and in `bruh/install.md` (README, "The docs guides"). They never set `BRUH_TOKEN` outside GitHub's `secrets`, and no file holds a token.
+- **No links to private `esistegalaber` repos** in the docs: `build-bruh-releases` only. No maintainer details (`go install`, `gh release download`).
 - **Copy comes from public facts** (the glossary, the READMEs), never from the workspace `docs/`.
 - **Suppress a false positive only in the tool's ignore file** (`.semgrepignore`, `.gitleaksignore`, `.trivyignore`), each entry with a comment that says why.

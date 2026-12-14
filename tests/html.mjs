@@ -70,3 +70,32 @@ export function metaDescription(html) {
   }
   return undefined;
 }
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+/** The visible text of the page: scripts, styles and tags removed, entities decoded, whitespace collapsed. */
+export function textOf(html) {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&(?:#x([0-9a-f]+)|#(\d+)|([a-z]+));/gi, (all, hex, dec, name) => {
+      if (hex) return String.fromCodePoint(parseInt(hex, 16));
+      if (dec) return String.fromCodePoint(Number(dec));
+      return ENTITIES[name.toLowerCase()] ?? all;
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** The text of every <h2> to <h6>, tags stripped. */
+export function headings(html) {
+  return [...html.matchAll(/<h([2-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map((m) => textOf(m[2]));
+}
+
+/** The href of every <a> in the sidebar navigation (<nav class="sidebar ...">). */
+export function sidebarLinks(html) {
+  const start = html.search(/<nav\b[^>]*class="[^"]*\bsidebar\b[^"]*"/i);
+  if (start < 0) throw new Error('no sidebar <nav> in the page');
+  const end = html.indexOf('</nav>', start);
+  return links(html.slice(start, end < 0 ? undefined : end));
+}

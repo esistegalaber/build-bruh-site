@@ -1,0 +1,19 @@
+---
+title: GitLab CI
+description: A working GitLab CI pipeline that installs bruh and records a build in Build Bruh.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../examples/gitlab-ci.yml?raw';
+
+This pipeline records every build of the default branch in Build Bruh.
+
+Add the token as a CI/CD variable named `BRUH_TOKEN` (Settings, CI/CD, Variables), masked, then save this pipeline.
+
+<Code code={example} lang="yaml" title=".gitlab-ci.yml" />
+
+- **Pinned install:** the pipeline downloads one version of `bruh` and checks it against `SHA256SUMS`. To upgrade, change the version in the URL, see [Install and configure](/bruh/install/).
+- **Configuration:** `BRUH_URL` is `https://api.build-bruh.org`. `BRUH_TOKEN` comes from the CI's secrets, never from the file. See [the token](/bruh/install/#the-token).
+- **The build:** `bruh build-number next` draws a number for the project and branch (`CI_COMMIT_BRANCH`), `bruh build register` records the build with the commit (`CI_COMMIT_SHA`) as its data, and `bruh build merge-data` adds the test result once the tests pass. Replace `my-app` with your project and the `echo` with your build and tests.
+- **Failures:** a failed `bruh` command fails the job. Exit code `3` is worth a retry, see [Exit codes](/bruh/exit-codes/).
+- **Deployments** are not part of the example: see [Commands](/bruh/commands/#deployments).
