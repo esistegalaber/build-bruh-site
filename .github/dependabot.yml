@@ -23,13 +23,10 @@ updates:
     cooldown:
       default-days: 7
 
-  # The npm dependencies of the root and both workspaces, in the one package-lock.json. Monthly, with minor and
+  # The npm dependencies of the root and both workspaces, which share the one package-lock.json. Monthly, with minor and
   # patch updates grouped into one PR; major updates come one PR each.
   - package-ecosystem: npm
-    directories:
-      - /
-      - /landing
-      - /docs
+    directory: /
     schedule:
       interval: monthly
     # A new release waits a week before it is proposed (zizmor's dependabot-cooldown)

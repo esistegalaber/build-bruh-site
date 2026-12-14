@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { APP_URL, DOCS_URL } from '../links';
 
 interface Props {
   title: string;
@@ -16,7 +17,7 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/build-bruh-logo.svg" type="image/svg+xml" />
   </head>
   <body class="bg-base-200 text-base-content min-h-screen flex flex-col">
     <header class="navbar bg-base-100 border-b border-base-300 px-4 sm:px-8">
@@ -27,8 +28,8 @@ const { title, description } = Astro.props;
         </a>
       </div>
       <nav class="flex-none flex items-center gap-2">
-        <a href="https://docs.build-bruh.org" class="btn btn-ghost">Docs</a>
-        <a href="https://app.build-bruh.org" class="btn btn-primary">Sign in</a>
+        <a href={DOCS_URL} class="btn btn-ghost">Docs</a>
+        <a href={APP_URL} class="btn btn-primary">Sign in</a>
       </nav>
     </header>
 
@@ -38,8 +39,8 @@ const { title, description } = Astro.props;
 
     <footer class="footer footer-horizontal footer-center bg-base-100 border-t border-base-300 p-6 text-sm">
       <nav class="flex gap-6">
-        <a href="https://docs.build-bruh.org" class="link link-hover">Docs</a>
-        <a href="https://app.build-bruh.org" class="link link-hover">Sign in</a>
+        <a href={DOCS_URL} class="link link-hover">Docs</a>
+        <a href={APP_URL} class="link link-hover">Sign in</a>
       </nav>
       <p>Build Bruh: a record of what CI has built and where it runs.</p>
     </footer>
