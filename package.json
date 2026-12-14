@@ -1,7 +1,16 @@
 {
   "name": "build-bruh-site",
   "private": true,
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "landing",
+    "docs"
+  ],
   "scripts": {
+    "build": "npm run build --workspaces",
     "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

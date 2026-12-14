@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+
+const cards = [
+  {
+    title: 'Track builds',
+    text: 'Pipelines draw build numbers from Build Bruh and register every finished build of a project and branch, with free-form data such as the commit, the image or the test result.',
+  },
+  {
+    title: 'Group them into build sets',
+    text: 'A build set describes an environment by rules: backend from main with qa passed, frontend from main. Resolving it gives the exact set of artifacts to deploy.',
+  },
+  {
+    title: 'Record deployments',
+    text: 'Every deployment to a server is recorded with the builds it shipped, so you can always tell what runs on staging-01 now and what ran there before.',
+  },
+];
+---
+
+<Base
+  title="Build Bruh: what CI built and where it runs"
+  description="Build Bruh is a central record of what your CI has built and where it has been deployed: build numbers, build sets and deployments for the pipelines of your Team."
+>
+  <section class="hero py-16 sm:py-24 bg-base-100">
+    <div class="hero-content text-center">
+      <div class="max-w-2xl">
+        <h1 class="text-4xl sm:text-5xl font-bold">Build Bruh: know what CI built and where it runs</h1>
+        <p class="py-6 text-lg">
+          Build Bruh is a central record of every build your pipelines produce and every deployment they make. It is
+          for teams that ship several projects from CI (GitHub Actions, GitLab CI, Jenkins and the like) and want one
+          answer to "what is the latest build of backend on main?" and "what runs on this server now?".
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="https://app.build-bruh.org" class="btn btn-primary btn-lg">Sign in</a>
+          <a href="https://docs.build-bruh.org" class="btn btn-outline btn-lg">Docs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 sm:px-8 py-16">
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        cards.map((card) => (
+          <div class="card bg-base-100 border border-base-300">
+            <div class="card-body">
+              <h2 class="card-title">{card.title}</h2>
+              <p>{card.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 sm:px-8 pb-20">
+    <h2 class="text-2xl font-bold mb-4">How it fits</h2>
+    <ul class="space-y-3">
+      <li>
+        <strong><code>bruh</code> in your pipelines:</strong> the command-line client numbers builds, registers them,
+        resolves build sets and records deployments with a Team token.
+      </li>
+      <li>
+        <strong>AI assistants:</strong> the MCP server lets an assistant read a Team's builds, build sets and
+        deployments with the same kind of token, read-only.
+      </li>
+    </ul>
+  </section>
+</Base>

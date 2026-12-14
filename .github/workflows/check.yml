@@ -1,0 +1,66 @@
+# The checks, on the shared stages of esistegalaber/build-bruh-workflows (pinned to a release by its commit SHA;
+# Dependabot bumps the pin). Runs on pushes to main and PRs. The only local steps are the Node build of both
+# projects and the tests on their built output.
+name: Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+
+permissions: {}
+
+# One run per ref at a time. On PRs, a new push cancels the running one: its result would be replaced anyway.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Builds the landing page and the docs, runs the tests on dist/ and the deploy script, scans the dependencies.
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js (.nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # The build needs no install scripts (esbuild, sharp and pagefind ship prebuilt binaries)
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Build
+        run: npm run build
+
+      # node:test on landing/dist and docs/dist, and tests/deploy.test.sh on deploy.sh
+      - name: Test
+        run: npm test
+
+      # Trivy fs on package-lock.json alone: the npm dependencies (not node_modules/, which npm ci filled)
+      - uses: esistegalaber/build-bruh-workflows/.github/actions/dependency-scan@3469bf17d8a675e49d3615af557d6b492c81eba1 # v0.2.0
+        with:
+          scan-ref: package-lock.json
+
+  # Semgrep on the sources and the deploy script, gitleaks on the commits of the run. A suppression goes only into
+  # the tool's ignore file (.semgrepignore, .gitleaksignore, .trivyignore), each entry with a comment that says why.
+  security:
+    permissions:
+      contents: read
+    uses: esistegalaber/build-bruh-workflows/.github/workflows/security.yml@3469bf17d8a675e49d3615af557d6b492c81eba1 # v0.2.0
+    with:
+      semgrep-config: p/default p/typescript p/bash
+      semgrep-paths: landing/src docs/src deploy.sh
+
+  workflow-lint:
+    permissions:
+      contents: read
+    uses: esistegalaber/build-bruh-workflows/.github/workflows/workflow-lint.yml@3469bf17d8a675e49d3615af557d6b492c81eba1 # v0.2.0
