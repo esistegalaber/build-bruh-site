@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <!-- Lake -->
+  <path d="M90 380
+           C70 340 130 310 190 322
+           C230 300 300 300 340 318
+           C400 300 460 330 450 385
+           C470 430 420 475 350 468
+           C300 490 220 490 170 466
+           C110 470 60 430 90 380 Z"
+        fill="#1E88E5"/>
+
+  <!-- Ripples -->
+  <ellipse cx="336" cy="385" rx="38" ry="14" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <ellipse cx="336" cy="385" rx="68" ry="25" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- Water stream -->
+  <path d="M312 212
+           C312 262 300 300 296 385
+           L376 385
+           C372 300 360 262 360 212 Z"
+        fill="#1E88E5"/>
+  <path d="M326 216 C326 270 320 310 318 372" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M346 216 C346 270 352 310 354 372" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Pipeline -->
+  <rect x="30" y="120" width="290" height="80" fill="#000000"/>
+  <path d="M310 106 H336 A30 30 0 0 1 366 136 V184 A30 30 0 0 1 336 214 H310 Z" fill="#000000"/>
+</svg>

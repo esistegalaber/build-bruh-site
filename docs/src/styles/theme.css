@@ -1,0 +1,13 @@
+/* The app's accent colours: indigo in the light theme, a lighter indigo in the dark one. */
+:root,
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #26235c;
+  --sl-color-accent: #8d87ff;
+  --sl-color-accent-high: #c9c6ff;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dcdbfb;
+  --sl-color-accent: #4f46e5;
+  --sl-color-accent-high: #2a2599;
+}
