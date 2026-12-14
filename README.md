@@ -5,7 +5,7 @@ The sources of two static sites: the landing page of [build-bruh.org](https://bu
 | Workspace | What | Built with |
 |---|---|---|
 | `landing/` | the landing page and its `404.html` | Astro, Tailwind CSS 4, daisyUI 5 |
-| `docs/` | the documentation (a start page so far) | Astro, Starlight |
+| `docs/` | the documentation: guides from sign-in to CI and AI assistants | Astro, Starlight |
 
 ## Requirements
 
@@ -26,6 +26,14 @@ npm test        # tests on the built output and on deploy.sh; build first
 npm run dev --workspace=landing   # http://localhost:4321
 npm run dev --workspace=docs      # http://localhost:4321 (4322 if the landing page runs too)
 ```
+
+## The docs guides
+
+The guides are Markdown and MDX pages in `docs/src/content/docs/` (`getting-started`, `concepts`, `bruh/`, `ci/`, `ai-assistants`); the sidebar is set in `docs/astro.config.mjs`. `npm run build` fails on a broken internal link or anchor (`starlight-links-validator`).
+
+The CI pages show the example files `docs/src/examples/github-actions.yml`, `gitlab-ci.yml` and `bitbucket-pipelines.yml`, imported as raw text, so the tests parse the very files readers copy. They install a pinned `bruh`: **to bump its version**, change `bruh-vX.Y.Z` in the download URL of those three files and of `docs/src/content/docs/bruh/install.md`. The tests fail when the four differ. The version must be a release published in [build-bruh-releases](https://github.com/esistegalaber/build-bruh-releases/releases).
+
+Before a deploy that changes an example, run it once in a scratch repository of its CI system with a real Team token against `https://api.build-bruh.org`: CI cannot run GitLab or Bitbucket pipelines.
 
 ## Deploy
 
