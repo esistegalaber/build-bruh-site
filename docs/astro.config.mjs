@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
+import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi';
 
 // No editLink: the site repository is private, so an "Edit this page" link would lead nowhere.
 export default defineConfig({
@@ -11,7 +12,11 @@ export default defineConfig({
       logo: { src: './src/assets/build-bruh-logo.svg', alt: 'Build Bruh' },
       customCss: ['./src/styles/theme.css'],
       // Fails the build on a broken internal link or anchor.
-      plugins: [starlightLinksValidator()],
+      // The API reference renders the released contract that scripts/fetch-contract.mjs downloads (npm run build).
+      plugins: [
+        starlightLinksValidator(),
+        starlightOpenAPI([{ base: 'api/reference', label: 'API reference', schema: './.contract/build-bruh-api.yaml' }]),
+      ],
       sidebar: [
         { label: 'Getting started', slug: 'getting-started' },
         { label: 'Concepts', slug: 'concepts' },
@@ -32,6 +37,10 @@ export default defineConfig({
           ],
         },
         { label: 'AI assistants', slug: 'ai-assistants' },
+        {
+          label: 'API reference',
+          items: [{ label: 'Overview', slug: 'api' }, ...openAPISidebarGroups],
+        },
       ],
     }),
   ],
