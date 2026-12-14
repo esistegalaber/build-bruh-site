@@ -57,7 +57,7 @@ jobs:
       contents: read
     uses: esistegalaber/build-bruh-workflows/.github/workflows/security.yml@3469bf17d8a675e49d3615af557d6b492c81eba1 # v0.2.0
     with:
-      semgrep-config: p/default p/typescript p/bash
+      semgrep-config: p/default p/typescript r/bash
       semgrep-paths: landing/src docs/src deploy.sh
 
   workflow-lint:
