@@ -1,0 +1,28 @@
+---
+title: API reference
+description: The Build Bruh REST API, endpoint by endpoint, from the released contract.
+---
+
+import { CONTRACT_VERSION, defaultBaseUrl } from '../../../../scripts/fetch-contract.mjs';
+
+The API reference lists every endpoint of the Build Bruh REST API, grouped by topic. It is generated from the released API contract, so it shows what the API accepts and returns.
+
+## Base URL and authentication
+
+Send every call to `https://api.build-bruh.org`. The paths in the reference, such as `/api/v1/builds/create`, are appended to it.
+
+Each call proves which Team it acts for with a Team token in the `Authorization` header:
+
+```http
+Authorization: Bearer <Team token>
+```
+
+[Getting started](/getting-started/#2-create-a-team-token) shows how to create a token. `bruh` sets the header for you from `BRUH_TOKEN`.
+
+## Errors
+
+A failed call answers with an HTTP status and a JSON body with the fields `key`, `description` and `message`. `key` is machine-readable: `not-found` (404), `invalid-request` (400), `unauthorized` (401) or `conflict`; `message` says what exactly went wrong.
+
+## Contract version
+
+This reference shows version <strong>{CONTRACT_VERSION}</strong> of the API contract. <a href={`${defaultBaseUrl}/build-bruh-api.yaml`}>Download <code>build-bruh-api.yaml</code></a> from its release; <code>SHA256SUMS</code> in the same release lists its checksum.
