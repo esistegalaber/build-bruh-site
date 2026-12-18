@@ -7,12 +7,12 @@ description: Download bruh, check it against SHA256SUMS and point it at your Bui
 
 ## Install
 
-Chosen versions are published as [releases of build-bruh-releases](https://github.com/esistegalaber/build-bruh-releases/releases), tagged `bruh-vX.Y.Z`. Each has `bruh-<os>-<arch>` (`bruh-linux-amd64`, `bruh-darwin-arm64`, …, `bruh-windows-amd64.exe` on Windows) and a `SHA256SUMS` file.
+Versions are published as [releases of build-bruh-cli](https://github.com/esistegalaber/build-bruh-cli/releases), tagged `vX.Y.Z`. Each has `bruh-<os>-<arch>` (`bruh-linux-amd64`, `bruh-darwin-arm64`, …, `bruh-windows-amd64.exe` on Windows) and a `SHA256SUMS` file.
 
 Pin the version in your pipelines, so they do not change under you. On Linux:
 
 ```sh
-base=https://github.com/esistegalaber/build-bruh-releases/releases/download/bruh-v0.9.0
+base=https://github.com/esistegalaber/build-bruh-cli/releases/download/v0.9.1
 curl -fsSLO "$base/bruh-linux-amd64"
 curl -fsSLO "$base/SHA256SUMS"
 sha256sum --ignore-missing -c SHA256SUMS
