@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { builtPages, links, readBuilt, root, sidebarLinks, textOf } from './html.mjs';
-import { fetchContract } from '../docs/scripts/fetch-contract.mjs';
+import { defaultBaseUrl, fetchContract } from '../docs/scripts/fetch-contract.mjs';
 
 const YAML_NAME = 'build-bruh-api.yaml';
 const HTTP_METHODS = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
@@ -159,8 +159,21 @@ test('TC5: /api/ names the API URL and the bearer token and links to the contrac
   assert.ok(text.includes('https://api.build-bruh.org'), 'no https://api.build-bruh.org');
   assert.match(text, /Authorization:\s*Bearer/, 'no "Authorization: Bearer"');
   assert.ok(
-    links(html).some((href) => /build-bruh-releases\/releases\/download\/contract-v[^/]+/.test(href)),
-    `no link to build-bruh-releases/releases/download/contract-v..., found: ${JSON.stringify(links(html))}`,
+    links(html).some((href) => /build-bruh-contract\/releases\/download\/v\d+\.\d+\.\d+/.test(href)),
+    `no link to build-bruh-contract/releases/download/vX.Y.Z, found: ${JSON.stringify(links(html))}`,
+  );
+  assert.deepEqual(
+    links(html).filter((href) => href.includes('build-bruh-releases')),
+    [],
+    'the page still links to build-bruh-releases',
+  );
+});
+
+// task public-site TC5
+test('public-site TC5: the default contract download is build-bruh-contract release v1.0.1', () => {
+  assert.equal(
+    defaultBaseUrl,
+    'https://github.com/esistegalaber/build-bruh-contract/releases/download/v1.0.1',
   );
 });
 
