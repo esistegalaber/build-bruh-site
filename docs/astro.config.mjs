@@ -3,13 +3,13 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi';
 
-// No editLink: the site repository is private, so an "Edit this page" link would lead nowhere.
 export default defineConfig({
   site: 'https://docs.build-bruh.org',
   integrations: [
     starlight({
       title: 'Build Bruh Docs',
       logo: { src: './src/assets/build-bruh-logo.svg', alt: 'Build Bruh' },
+      editLink: { baseUrl: 'https://github.com/esistegalaber/build-bruh-site/edit/main/docs/' },
       customCss: ['./src/styles/theme.css'],
       // Fails the build on a broken internal link or anchor.
       // The API reference renders the released contract that scripts/fetch-contract.mjs downloads (npm run build).

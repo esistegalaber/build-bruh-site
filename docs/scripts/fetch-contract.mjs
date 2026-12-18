@@ -5,16 +5,16 @@ import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The only place the contract version is set (a release of build-bruh-releases, tag contract-<version>).
-export const CONTRACT_VERSION = 'v1.0.0';
+// The only place the contract version is set (a release of build-bruh-contract, tag vX.Y.Z).
+export const CONTRACT_VERSION = 'v1.0.1';
 
 const FILE_NAME = 'build-bruh-api.yaml';
 const SUMS_NAME = 'SHA256SUMS';
-const RELEASES = 'https://github.com/esistegalaber/build-bruh-releases/releases/download';
+const RELEASES = 'https://github.com/esistegalaber/build-bruh-contract/releases/download';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-export const defaultBaseUrl = `${RELEASES}/contract-${CONTRACT_VERSION}`;
+export const defaultBaseUrl = `${RELEASES}/${CONTRACT_VERSION}`;
 export const defaultDest = join(here, '..', '.contract');
 
 async function download(url) {
